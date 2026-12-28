@@ -153,6 +153,14 @@ wiring tricks on the host.
   <br><sub>Five strips, each with its own effect, all following the same music.</sub>
 </p>
 
+**In Home Assistant:** use the
+[official LedFx integration](https://github.com/LedFx/home-assistant-integration)
+by the LedFx team. Every strip becomes a light, with its effects and presets, so
+your dashboards and automations can use it. It needs LedFx 3, which this image
+has, and Home Assistant 2026.11 or newer. LedFx 3 is a release candidate until
+3.0.0 is out; the image's page says
+[how to move from LedFx 2](https://github.com/shuricksumy/ledfx-snapcast-docker#-moving-from-ledfx-2-to-3).
+
 ### 🖥️ The lights on your dashboard — [wled-gateway-addon](https://github.com/shuricksumy/wled-gateway-addon)
 
 **What it is:** a Home Assistant add-on that shows what your WLED strips are
@@ -192,11 +200,13 @@ flowchart LR
         HA["<b>home-assistant-apps</b><br/>everything in the HA sidebar"]
         MCP["<b>MCP-MusicAssistant</b><br/>ask for music in plain words"]
         WG["<b>wled-gateway-addon</b><br/>live LED previews on every dashboard"]
+        LI["<b>LedFx integration</b><br/>effects and scenes from HA"]
     end
 
     HA -.-> MA
     MCP -.-> MA
     WG -.-> D3
+    LI -.-> C3
 
     MA["🎵 <b>Music Assistant</b><br/>your library · Spotify · Plex · radio"]
 
@@ -234,6 +244,7 @@ Pick your starting point:
 | use my Bluetooth speaker or headphones as a room | [bluetooth-web-snapclient](https://github.com/shuricksumy/bluetooth-web-snapclient) |
 | get the absolute best quality out of my DAC | [pipewire-squeezelite](https://github.com/shuricksumy/pipewire-squeezelite) |
 | make the lights dance | [ledfx-snapcast-docker](https://github.com/shuricksumy/ledfx-snapcast-docker) |
+| control those lights from Home Assistant | [LedFx's official integration](https://github.com/LedFx/home-assistant-integration) |
 | see it all inside Home Assistant | [home-assistant-apps](https://github.com/shuricksumy/home-assistant-apps) |
 | watch my LED strips live on a dashboard | [wled-gateway-addon](https://github.com/shuricksumy/wled-gateway-addon) |
 
